@@ -588,7 +588,7 @@ function openEvSheet(id){
     <label>Notas</label>
     <textarea id="noteArea" placeholder="Escribe algo sobre esta clase…">${esc(nd.text||"")}</textarea>
     <div class="sheet-actions">
-      ${e.fixed?"":"<button class=\"btn-danger\" id=\"delEv\">Eliminar</button>"}
+      <button class="btn-danger" id="delEv">Eliminar</button>
       <button class="btn-primary" id="saveNote">Guardar</button>
     </div>`;
   document.getElementById("sc").onclick=closeSheet;
@@ -601,7 +601,9 @@ function openEvSheet(id){
   sheet.querySelectorAll(".chip[data-tid]").forEach(ch=>{ch.onclick=()=>{const w=ch.classList.contains("active");sheet.querySelectorAll(".chip[data-tid]").forEach(c=>c.classList.remove("active"));if(!w)ch.classList.add("active");haptic(H.select)}});
   document.getElementById("mTagBtn").onclick=()=>{haptic(H.tap);closeSheet();setTimeout(openTagMgr,320)};
   const del=document.getElementById("delEv");
-  if(del)del.onclick=()=>{delete ev[id];delete notes[id];save();renderGrid();renderToday();renderWeek();haptic(H.del);closeSheet();toast("Eliminado")};
+  if(del)del.onclick=()=>{
+    if(e.fixed&&!confirm(`¿Eliminar "${e.name}" del horario? Esto no se puede deshacer.`))return;
+    delete ev[id];delete notes[id];save();renderGrid();renderToday();renderWeek();haptic(H.del);closeSheet();toast("Eliminado")};
   openSheet();
 }
 
